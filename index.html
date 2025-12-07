@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Improved Calculator</title>
+
+<style>
+    body{
+        margin:0;
+        padding:0;
+        background:#bfc3c7;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        font-family:Arial, sans-serif;
+    }
+
+    .calculator{
+        width:270px;
+        background:#1e2227;
+        padding:18px;
+        border-radius:10px;
+        box-shadow:0 10px 25px rgba(0,0,0,0.25);
+        box-sizing:border-box;
+    }
+
+    .screen{
+        width:100%;
+        background:#2b2f33;
+        color:white;
+        min-height:55px;
+        padding:15px;
+        font-size:28px;
+        font-weight:bold;
+        border-radius:6px;
+        text-align:left;    /* كتابة من اليسار */
+        direction:ltr;
+        overflow:hidden;     /* يمنع خروج المحتوى */
+        box-sizing:border-box;
+        margin-bottom:15px;
+    }
+
+    .buttons{
+        display:grid;
+        grid-template-columns:repeat(4, 1fr);
+        gap:10px;
+    }
+
+    button{
+        padding:15px 0;
+        background:#2b2f33;
+        color:white;
+        font-size:18px;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+        transition:0.15s;
+    }
+
+    button:hover{
+        background:#3c434a;
+    }
+
+    button:active{
+        transform:scale(0.95);
+    }
+
+    .operator{
+        background:#3c4a57;
+    }
+
+    .equal{
+        background:#586779;
+        font-weight:bold;
+    }
+
+</style>
+
+</head>
+<body>
+
+<div class="calculator">
+
+    <div class="screen" id="display">0</div>
+
+    <div class="buttons">
+        <button onclick="clearAll()" class="operator">CL</button>
+        <button onclick="deleteLast()" class="operator">DL</button>
+        <button onclick="insert('%')" class="operator">%</button>
+        <button onclick="insert('/')" class="operator">/</button>
+
+        <button onclick="insert('7')">7</button>
+        <button onclick="insert('8')">8</button>
+        <button onclick="insert('9')">9</button>
+        <button onclick="insert('*')" class="operator">*</button>
+
+        <button onclick="insert('4')">4</button>
+        <button onclick="insert('5')">5</button>
+        <button onclick="insert('6')">6</button>
+        <button onclick="insert('-')" class="operator">-</button>
+
+        <button onclick="insert('1')">1</button>
+        <button onclick="insert('2')">2</button>
+        <button onclick="insert('3')">3</button>
+        <button onclick="insert('+')" class="operator">+</button>
+
+        <button onclick="insert('0')">0</button>
+        <button onclick="insert('00')">00</button>
+        <button onclick="insert('.')">.</button>
+        <button onclick="calculate()" class="equal">=</button>
+    </div>
+
+</div>
+
+
+<script>
+
+let display = document.getElementById("display");
+
+function insert(num){
+    if(display.innerText === "0"){
+        display.innerText = num;
+    } else {
+        display.innerText += num;
+    }
+}
+
+function clearAll(){
+    display.innerText = "0";
+}
+
+function deleteLast(){
+    display.innerText = display.innerText.slice(0, -1);
+    if(display.innerText === "" || display.innerText === "-"){
+        display.innerText = "0";
+    }
+}
+
+function calculate(){
+    try{
+        display.innerText = eval(display.innerText);
+    } catch {
+        display.innerText = "Error";
+    }
+}
+
+</script>
+
+</body>
+</html>
